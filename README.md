@@ -7,8 +7,8 @@ An entry in ADC 2023: project 359, "Smart farming (zero pesticides and free elec
 | Path | What it is |
 | --- | --- |
 | `Project 359.mp4` | The project video |
-| `ADC 2023/proposal (1).docx` | The written proposal |
-| `ADC 2023/infp.txt` | Project id, name and the link to the Canva presentation |
+| `proposal (1).docx` | The written proposal |
+| `infp.txt` | Project id, name and the link to the Canva presentation |
 
 `infp.txt` records the submission details:
 
