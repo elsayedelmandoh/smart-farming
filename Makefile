@@ -16,6 +16,9 @@ eval:
 safety:
 	$(PY) scripts/safety.py
 
+video:
+	$(PY) scripts/make_video.py
+
 test:
 	$(PY) -m pytest tests/ -q
 

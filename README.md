@@ -21,6 +21,7 @@ yet.** The measurements below are why.
 | `tests/` | geometry and scheduler unit tests |
 | `results/` | every number in this README, produced by a run: `report.md`, `eval.json`, `safety.json`, `comparison.json` |
 | `docs/SCOPE.md` | what the 2023 entry claimed, and what happened to each claim |
+| `results/smart-farming-demo.mp4` | the demo video, rendered from these results by `scripts/make_video.py` |
 | `proposal (1).docx`, `Project 359.mp4`, `infp.txt` | the original submission, untouched |
 
 ## How it works
@@ -59,6 +60,7 @@ make train         # features + classifier (about a minute on one CPU core)
 make eval          # classification, field-size sweep, head numbers
 make safety        # threshold sweep
 make test          # geometry and scheduler tests
+make video         # render the demo video from results/
 python -m laserweeder run --image assets/frames/aphid.png --out /tmp/out.png
 ```
 
