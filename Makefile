@@ -16,8 +16,11 @@ eval:
 safety:
 	$(PY) scripts/safety.py
 
+app:
+	$(PY) -m laserweeder.app
+
 video:
-	$(PY) scripts/make_video.py
+	$(PY) scripts/make_video_app.py
 
 test:
 	$(PY) -m pytest tests/ -q

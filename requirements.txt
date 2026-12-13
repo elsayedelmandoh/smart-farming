@@ -7,4 +7,5 @@ torchvision>=0.19
 requests>=2.32
 joblib>=1.4
 matplotlib>=3.9
+gradio>=5.0
 pytest>=8.0

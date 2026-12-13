@@ -16,7 +16,7 @@ yet.** The measurements below are why.
 
 | Path | What it is |
 | --- | --- |
-| `src/laserweeder/` | the pipeline: data, features, classifier, proposals, camera geometry, shot scheduling, CLI |
+| `src/laserweeder/` | the pipeline: data, features, classifier, proposals, camera geometry, shot scheduling, CLI, Gradio app |
 | `scripts/` | fetch, train, evaluate, safety sweep, report generator |
 | `tests/` | geometry and scheduler unit tests |
 | `results/` | every number in this README, produced by a run: `report.md`, `eval.json`, `safety.json`, `comparison.json` |
@@ -63,6 +63,23 @@ make test          # geometry and scheduler tests
 make video         # render the demo video from results/
 python -m laserweeder run --image assets/frames/aphid.png --out /tmp/out.png
 ```
+
+## The app
+
+```bash
+python -m laserweeder.app          # then open http://127.0.0.1:7860
+```
+
+Upload a frame and the app shows the same pipeline the CLI runs: the annotated
+frame, the predicted class with its probabilities, the FIRE / HOLD decision at
+the threshold you set, the pan and tilt angles with the spot size, and the shot
+plan with its timing. The camera height and field of view are sliders, so the
+angles follow the geometry instead of being constants. Six frames from the
+dataset are wired in as examples.
+
+The app is a simulation. There is no laser, no beam and no interlock behind it.
+
+## The command line
 
 `python -m laserweeder run` prints what the head would do with one frame:
 
