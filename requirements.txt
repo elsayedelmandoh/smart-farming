@@ -1,0 +1,10 @@
+numpy>=2.0
+scipy>=1.14
+pillow>=11.0
+scikit-learn>=1.5
+torch>=2.4
+torchvision>=0.19
+requests>=2.32
+joblib>=1.4
+matplotlib>=3.9
+pytest>=8.0

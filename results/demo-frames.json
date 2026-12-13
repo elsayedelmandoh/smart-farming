@@ -1,0 +1,79 @@
+[
+ {
+  "frame": "aphid",
+  "top": "aphid",
+  "pest_prob": 0.9886,
+  "n_fire": 1,
+  "fire_labels": [
+   "aphid"
+  ],
+  "ms": 565.9
+ },
+ {
+  "frame": "whitefly",
+  "top": "whitefly",
+  "pest_prob": 0.9949,
+  "n_fire": 5,
+  "fire_labels": [
+   "whitefly",
+   "spider_mite",
+   "whitefly",
+   "whitefly",
+   "spider_mite"
+  ],
+  "ms": 586.9
+ },
+ {
+  "frame": "bollworm",
+  "top": "bollworm",
+  "pest_prob": 0.9662,
+  "n_fire": 5,
+  "fire_labels": [
+   "bollworm",
+   "spider_mite",
+   "bollworm",
+   "spider_mite",
+   "spider_mite"
+  ],
+  "ms": 565.5
+ },
+ {
+  "frame": "ladybird",
+  "top": "spider_mite",
+  "pest_prob": 0.9526,
+  "n_fire": 2,
+  "fire_labels": [
+   "spider_mite",
+   "spider_mite"
+  ],
+  "ms": 587.8
+ },
+ {
+  "frame": "honey_bee",
+  "top": "spider_mite",
+  "pest_prob": 0.8952,
+  "n_fire": 0,
+  "fire_labels": [],
+  "ms": 596.6
+ },
+ {
+  "frame": "lacewing",
+  "top": "spider_mite",
+  "pest_prob": 0.9997,
+  "n_fire": 11,
+  "fire_labels": [
+   "spider_mite",
+   "spider_mite",
+   "spider_mite",
+   "spider_mite",
+   "spider_mite",
+   "spider_mite",
+   "spider_mite",
+   "spider_mite",
+   "spider_mite",
+   "spider_mite",
+   "spider_mite"
+  ],
+  "ms": 567.4
+ }
+]

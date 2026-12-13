@@ -1,0 +1,8 @@
+data/raw/
+data/synth_*.npz
+models/*.joblib
+results/*.png
+__pycache__/
+*.pyc
+.pytest_cache/
+data/*.npz
