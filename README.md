@@ -12,6 +12,10 @@ The short version of what it does: **it finds and names the insects, it works ou
 the angles the laser has to move to, and it refuses to be trusted with a laser
 yet.** The measurements below are why.
 
+## Demo
+
+Also on YouTube: [smart-farming - the app on a real frame, and what the measurements say](https://youtu.be/YWKyzt0suXI).
+
 ## What is here
 
 | Path | What it is |
