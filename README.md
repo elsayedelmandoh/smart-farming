@@ -16,6 +16,8 @@ yet.** The measurements below are why.
 
 Also on YouTube: [smart-farming - the app on a real frame, and what the measurements say](https://youtu.be/YWKyzt0suXI).
 
+Hugging Face: [smart-farming](https://huggingface.co/spaces/elsayedelmandoh/smart-farming) - the Space behind the demo.
+
 ## What is here
 
 | Path | What it is |
