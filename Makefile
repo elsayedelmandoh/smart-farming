@@ -19,6 +19,9 @@ safety:
 app:
 	$(PY) -m laserweeder.app
 
+figures:
+	$(PY) scripts/figures.py
+
 video:
 	$(PY) scripts/make_video_app.py
 
@@ -28,4 +31,4 @@ test:
 demo:
 	$(PY) -m laserweeder run --image assets/demo-frame.png --out results/demo-frame-annotated.png
 
-all: test data train eval safety
+all: test data train eval safety figures
