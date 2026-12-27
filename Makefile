@@ -22,6 +22,9 @@ app:
 figures:
 	$(PY) scripts/figures.py
 
+space:
+	$(PY) scripts/build_space.py
+
 video:
 	$(PY) scripts/make_video_app.py
 

@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Farming - a recorded run of the pipeline</title>
+<style>
+  :root {
+    --ink: #2f3b40; --muted: #6f7d83; --line: #e3e8ea; --bg: #fbfcfc;
+    --fire: #6f8f6a; --hold: #9aa5ab; --accent: #4a6b7c;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 16px/1.6 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 48px 24px 72px; }
+  h1 { font-size: 34px; margin: 0 0 8px; letter-spacing: -0.01em; }
+  h2 { font-size: 22px; margin: 48px 0 8px; }
+  h3 { font-size: 16px; margin: 0 0 6px; }
+  p { margin: 0 0 12px; }
+  a { color: var(--accent); }
+  .lead { font-size: 18px; color: var(--ink); }
+  .note { border-left: 3px solid var(--accent); background: #fff; padding: 14px 18px;
+           margin: 20px 0 0; color: var(--muted); }
+  .links { margin: 18px 0 0; display: flex; gap: 18px; flex-wrap: wrap; font-size: 15px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+           gap: 18px; margin-top: 18px; }
+  .frame { background: #fff; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .frame img { width: 100%; display: block; aspect-ratio: 4 / 3; object-fit: cover; }
+  .frame__body { padding: 14px 16px 16px; }
+  .verdict { display: inline-block; font-size: 12px; letter-spacing: .08em; font-weight: 600;
+              color: #fff; padding: 2px 10px; border-radius: 999px; margin: 0 0 10px; }
+  .verdict--fire { background: var(--fire); }
+  .verdict--hold { background: var(--hold); }
+  dl { margin: 0; font-size: 14px; }
+  dl div { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0;
+            border-bottom: 1px dotted var(--line); }
+  dl div:last-child { border-bottom: 0; }
+  dt { color: var(--muted); }
+  dd { margin: 0; font-variant-numeric: tabular-nums; }
+  .callout { background: #fff; border: 1px solid var(--line); border-left: 3px solid var(--fire);
+              border-radius: 8px; padding: 16px 18px; margin: 22px 0 0; }
+  .chart { margin: 22px 0 0; background: #fff; border: 1px solid var(--line);
+            border-radius: 10px; padding: 14px; }
+  .chart img { width: 100%; display: block; }
+  figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
+  .chart figcaption strong { color: var(--ink); }
+  ul { margin: 8px 0 0; padding-left: 20px; }
+  li { margin-bottom: 6px; }
+  footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
+            font-size: 14px; color: var(--muted); display: flex; justify-content: space-between;
+            gap: 16px; flex-wrap: wrap; }
+  .stats { display: flex; gap: 28px; flex-wrap: wrap; margin: 18px 0 0; }
+  .stat b { display: block; font-size: 24px; font-variant-numeric: tabular-nums; }
+  .stat span { font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Smart Farming</h1>
+  <p class="lead">A recorded run of the pest-detection pipeline on six frames, and the numbers it produced.</p>
+
+  <div class="note">
+    This page is static: no model is running here. Everything below came out of the pipeline itself,
+    <code>python -m laserweeder run</code> on these six frames at the app's default fire threshold of 0.90,
+    and <code>scripts/evaluate.py</code> and <code>scripts/safety.py</code> on the held-out photos and the
+    synthetic field frames.
+  </div>
+
+  <div class="links">
+    <a href="https://github.com/elsayedelmandoh/smart-farming">Repository</a>
+    <a href="https://youtu.be/YWKyzt0suXI">Demo video</a>
+    <a href="https://elsayedelmandoh.github.io/">Portfolio</a>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>0.678</b><span>held-out accuracy, 230 photos</span></div>
+    <div class="stat"><b>0.661</b><span>macro-F1 over 9 classes</span></div>
+    <div class="stat"><b>0.926</b><span>pest vs non-target AUC</span></div>
+    <div class="stat"><b>2.82 mm</b><span>aim error rss at 0.62 m</span></div>
+    <div class="stat"><b>236</b><span>targets per minute</span></div>
+  </div>
+
+  <h2>Six frames, at close range</h2>
+  <p>The pipeline runs on each frame the same way the command line runs it: saliency proposals, then the
+     classifier on every proposal, then the fire decision at the 0.90 threshold and the angles.</p>
+  <div class="grid">
+      <article class="frame">
+        <img src="images/frames/aphid.jpg" alt="Aphid on a leaf as the camera sees it">
+        <div class="frame__body">
+          <h3>Aphid on a leaf</h3>
+          <p class="verdict verdict--fire">FIRE</p>
+          <dl>
+            <div><dt>named</dt><dd>aphid</dd></div>
+            <div><dt>pest probability</dt><dd>0.989</dd></div>
+            <div><dt>what the head does</dt><dd>1 shot fired</dd></div>
+            <div><dt>frame time</dt><dd>566 ms</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="frame">
+        <img src="images/frames/whitefly.jpg" alt="Whitefly as the camera sees it">
+        <div class="frame__body">
+          <h3>Whitefly</h3>
+          <p class="verdict verdict--fire">FIRE</p>
+          <dl>
+            <div><dt>named</dt><dd>whitefly</dd></div>
+            <div><dt>pest probability</dt><dd>0.995</dd></div>
+            <div><dt>what the head does</dt><dd>5 shots fired</dd></div>
+            <div><dt>frame time</dt><dd>587 ms</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="frame">
+        <img src="images/frames/bollworm.jpg" alt="Cotton bollworm as the camera sees it">
+        <div class="frame__body">
+          <h3>Cotton bollworm</h3>
+          <p class="verdict verdict--fire">FIRE</p>
+          <dl>
+            <div><dt>named</dt><dd>bollworm</dd></div>
+            <div><dt>pest probability</dt><dd>0.966</dd></div>
+            <div><dt>what the head does</dt><dd>5 shots fired</dd></div>
+            <div><dt>frame time</dt><dd>566 ms</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="frame">
+        <img src="images/frames/ladybird.jpg" alt="Ladybird, a predator as the camera sees it">
+        <div class="frame__body">
+          <h3>Ladybird, a predator</h3>
+          <p class="verdict verdict--fire">FIRE</p>
+          <dl>
+            <div><dt>named</dt><dd>spider mite</dd></div>
+            <div><dt>pest probability</dt><dd>0.953</dd></div>
+            <div><dt>what the head does</dt><dd>2 shots fired</dd></div>
+            <div><dt>frame time</dt><dd>588 ms</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="frame">
+        <img src="images/frames/honey_bee.jpg" alt="Honey bee, a pollinator as the camera sees it">
+        <div class="frame__body">
+          <h3>Honey bee, a pollinator</h3>
+          <p class="verdict verdict--hold">hold</p>
+          <dl>
+            <div><dt>named</dt><dd>spider mite</dd></div>
+            <div><dt>pest probability</dt><dd>0.895</dd></div>
+            <div><dt>what the head does</dt><dd>no shot fired</dd></div>
+            <div><dt>frame time</dt><dd>597 ms</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="frame">
+        <img src="images/frames/lacewing.jpg" alt="Lacewing, a predator as the camera sees it">
+        <div class="frame__body">
+          <h3>Lacewing, a predator</h3>
+          <p class="verdict verdict--fire">FIRE</p>
+          <dl>
+            <div><dt>named</dt><dd>spider mite</dd></div>
+            <div><dt>pest probability</dt><dd>1.000</dd></div>
+            <div><dt>what the head does</dt><dd>11 shots fired</dd></div>
+            <div><dt>frame time</dt><dd>567 ms</dd></div>
+          </dl>
+        </div>
+      </article>
+  </div>
+
+  <div class="callout">
+    <strong>Three of these six frames would get a laser fired at a pollinator or a predator.</strong>
+    The ladybird, the honey bee and the lacewing are named as a spider mite or a pest, two of them with
+    high confidence. That is the result that decides the project: at this level of accuracy the pipeline
+    is not safe to connect to a laser, and no threshold fixes it, because the wrong answer arrives
+    confidently. This repository is a measurement of the idea, not a working weeder.
+  </div>
+
+  <h2>The annotated frame</h2>
+  <p>One frame with the boxes and labels the command line printed. Green is a shot, grey is a target the
+     head holds back from.</p>
+  <figure class="chart">
+    <img src="images/aphid-annotated.png" alt="The aphid frame with the pipeline's boxes, classes and fire decisions drawn on it">
+    <figcaption><strong>aphid.png</strong> 12 proposals, one shot.</figcaption>
+  </figure>
+
+  <h2>The measurements</h2>
+      <figure class="chart">
+        <img src="images/model-comparison.png" alt="Hand-written features against a frozen ResNet-18 embedding.">
+        <figcaption><strong>Hand-written features against a frozen ResNet-18 embedding.</strong> The baseline is in the repository so the comparison is a run, not an opinion.</figcaption>
+      </figure>
+      <figure class="chart">
+        <img src="images/per-class-f1.png" alt="Per-class F1 on 230 held-out photos.">
+        <figcaption><strong>Per-class F1 on 230 held-out photos.</strong> Pests score 0.50 to 0.75; the insects that must not be hit score 0.53 to 0.81.</figcaption>
+      </figure>
+      <figure class="chart">
+        <img src="images/field-size-safety.png" alt="What happens at field size.">
+        <figcaption><strong>What happens at field size.</strong> A held-out insect pasted onto a held-out leaf at a known size: the head fires at empty leaf about as often as at a pest.</figcaption>
+      </figure>
+      <figure class="chart">
+        <img src="images/threshold-sweep.png" alt="The fire threshold.">
+        <figcaption><strong>The fire threshold.</strong> Raising the threshold takes the pest frames down as fast as the frames holding only an insect to protect.</figcaption>
+      </figure>
+      <figure class="chart">
+        <img src="images/aim-error-budget.png" alt="The optics.">
+        <figcaption><strong>The optics.</strong> 2.82 mm rss of aim error at 0.62 m, most of it pixel size: at 0.6 m one pixel is 1.12 mm on the ground.</figcaption>
+      </figure>
+
+  <h2>What this does not do</h2>
+  <ul>
+    <li>No laser, no beam, no interlock. The aiming is geometry and the firing is a boolean.</li>
+    <li>No measured kill: whether a laser kills a pest is a biology question this repository does not touch.</li>
+    <li>No electricity: the agricultural-waste generator from the 2023 proposal is not modelled.</li>
+    <li>The photos are iNaturalist macro shots, so the field-size test is synthetic, not a field trial.</li>
+  </ul>
+
+  <footer>
+    <span>Smart Farming, ADC 2023 project 359. Built and measured by Elsayed Elmandoh.</span>
+    <span><a href="https://github.com/elsayedelmandoh/smart-farming">github.com/elsayedelmandoh/smart-farming</a></span>
+  </footer>
+</div>
+</body>
+</html>
